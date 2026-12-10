@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-nav" role="banner">
+    <div class="top-nav-inner">
+      <span class="brand-name">Conecta Empleo</span>
+      <nav class="nav-links" aria-label="Secciones principales">
+        <button type="button" class="nav-link is-active" data-screen="primer-empleo" aria-current="page">
+          Primer empleo
+        </button>
+        <button type="button" class="nav-link" data-screen="comparar-ofertas">
+          Comparar ofertas
+        </button>
+        <button type="button" class="nav-link" data-screen="cambiar-sector">
+          Cambiar de sector
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container" id="main-content" tabindex="-1">
+    <!-- PANTALLA 1: PRIMER EMPLEO -->
+    <section id="screen-primer-empleo" class="screen" aria-labelledby="title-primer-empleo">
+      <h1 id="title-primer-empleo" class="page-title">Busca tu primer empleo</h1>
+
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="select-carrera" class="sr-only">Carrera</label>
+          <select id="select-carrera" class="select-control" aria-label="Carrera">
+            <option value="Carrera">Carrera</option>
+            <option value="Administración">Administración</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Ingeniería">Ingeniería</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="select-experiencia" class="sr-only">Experiencia</label>
+          <select id="select-experiencia" class="select-control" aria-label="Experiencia">
+            <option value="Sin experiencia">Sin experiencia</option>
+            <option value="Prácticas preprofesionales">Prácticas preprofesionales</option>
+            <option value="Menos de 1 año">Menos de 1 año</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="card-main" aria-label="Vacante disponible">
+          <h2 id="vacante-titulo" class="vacante-title">Asistente administrativo</h2>
+          <p id="vacante-requisitos" class="vacante-line">Requisitos: Administración y Excel básico.</p>
+          <p id="vacante-cierre" class="vacante-line">Cierre: 20 dic.</p>
+
+          <div class="action-buttons">
+            <button type="button" id="btn-postular-pe" class="btn btn-primary">Postular</button>
+            <button type="button" id="btn-guardar-pe" class="btn btn-secondary" aria-pressed="false">Guardar</button>
+            <button type="button" id="btn-deshacer-guardar" class="btn btn-link is-hidden">Deshacer</button>
+          </div>
+
+          <!-- Confirmación dinámica de postulación -->
+          <div id="confirm-postulacion-pe" class="inline-panel is-hidden" role="region" aria-label="Confirmar postulación">
+            <p id="confirm-texto-pe" class="inline-panel-text"></p>
+            <div class="inline-panel-actions">
+              <button type="button" id="btn-confirmar-pe" class="btn btn-primary btn-sm">Confirmar postulación</button>
+              <button type="button" id="btn-cancelar-pe" class="btn btn-secondary btn-sm">Cancelar</button>
+            </div>
+          </div>
+
+          <div class="reminder-row">
+            <input type="checkbox" id="chk-recordatorio" class="checkbox-input" />
+            <label for="chk-recordatorio" class="checkbox-label">Recordarme antes del cierre</label>
+          </div>
+
+          <p id="status-pe" class="status-feedback" role="status" aria-live="polite"></p>
+        </article>
+
+        <aside id="ai-panel-pe" class="card-ai" aria-label="Simulación de IA para primer empleo">
+          <p class="ai-label">Simulación de IA</p>
+          <h2 class="ai-title">Vacante sugerida</h2>
+          <div id="ai-content-pe">
+            <p id="ai-vacante-nombre" class="ai-line">Auxiliar de oficina</p>
+            <p id="ai-vacante-motivo" class="ai-line">Coincide con tu carrera y Excel.</p>
+          </div>
+          <p id="ai-hidden-msg-pe" class="ai-line is-hidden">Sugerencia oculta.</p>
+
+          <div id="ai-prefs-box-pe" class="ai-inline-controls is-hidden">
+            <label for="select-pref-criterio" class="ai-inline-label">Criterio:</label>
+            <select id="select-pref-criterio" class="select-control select-sm">
+              <option value="carrera-excel">Carrera y Excel</option>
+              <option value="remoto-hibrido">Modalidad híbrida</option>
+              <option value="capacitacion">Con capacitación inicial</option>
+            </select>
+          </div>
+
+          <div class="ai-buttons">
+            <button type="button" id="btn-preferencias-pe" class="btn btn-primary">Preferencias</button>
+            <button type="button" id="btn-ocultar-pe" class="btn btn-secondary">Ocultar</button>
+          </div>
+          <p id="status-ai-pe" class="status-feedback" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: COMPARAR OFERTAS -->
+    <section id="screen-comparar-ofertas" class="screen is-hidden" aria-labelledby="title-comparar-ofertas">
+      <h1 id="title-comparar-ofertas" class="page-title">Compara tus ofertas</h1>
+
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="select-comparacion" class="sr-only">Conjunto de ofertas a comparar</label>
+          <select id="select-comparacion" class="select-control" aria-label="Conjunto de ofertas a comparar">
+            <option value="ab">Ofertas A y B</option>
+            <option value="cd">Ofertas C y D</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <button type="button" id="btn-usar-perfil" class="btn btn-primary">Usar mi perfil y CV</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="card-main" aria-label="Tabla comparativa de ofertas">
+          <div id="form-perfil-cv" class="inline-panel is-hidden" role="region" aria-label="Formulario breve de perfil y CV">
+            <h2 class="inline-panel-title">Perfil y CV para postular</h2>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="input-nombre-cv" class="form-label">Nombre</label>
+                <input type="text" id="input-nombre-cv" class="input-control" value="Valeria Mendoza" />
+              </div>
+              <div class="form-field">
+                <label for="input-cv-archivo" class="form-label">CV seleccionado</label>
+                <input type="text" id="input-cv-archivo" class="input-control" value="CV_Valeria_Mendoza_2026.pdf" />
+              </div>
+              <div class="form-field">
+                <label for="select-oferta-postular" class="form-label">Oferta</label>
+                <select id="select-oferta-postular" class="select-control">
+                  <option value="A">Oferta A</option>
+                  <option value="B">Oferta B</option>
+                </select>
+              </div>
+            </div>
+            <div class="inline-panel-actions">
+              <button type="button" id="btn-confirmar-postulacion-co" class="btn btn-primary btn-sm">Confirmar postulación</button>
+              <button type="button" id="btn-cerrar-perfil-cv" class="btn btn-secondary btn-sm">Cerrar</button>
+            </div>
+          </div>
+
+          <table class="compare-table" id="tabla-comparacion">
+            <thead>
+              <tr>
+                <th scope="col">Criterio</th>
+                <th scope="col" id="th-oferta-1">Oferta A</th>
+                <th scope="col" id="th-oferta-2">Oferta B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Sueldo</th>
+                <td id="td-sueldo-1">S/ 4 200</td>
+                <td id="td-sueldo-2">S/ 4 800</td>
+              </tr>
+              <tr>
+                <th scope="row">Modalidad</th>
+                <td id="td-modalidad-1">Híbrida</td>
+                <td id="td-modalidad-2">Presencial</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <hr class="card-divider" />
+
+          <div class="postulaciones-block">
+            <h2 class="sub-heading">Mis postulaciones</h2>
+            <p id="postulacion-actual" class="vacante-line">Oferta A · En revisión</p>
+          </div>
+
+          <div id="detalle-ofertas-box" class="inline-panel is-hidden" role="region" aria-label="Detalles de las ofertas comparadas">
+            <h2 class="inline-panel-title">Detalles de las ofertas</h2>
+            <p id="detalle-oferta-1" class="inline-panel-text"></p>
+            <p id="detalle-oferta-2" class="inline-panel-text"></p>
+            <button type="button" id="btn-cerrar-detalles-ofertas" class="btn btn-secondary btn-sm">Ocultar detalles</button>
+          </div>
+
+          <p id="status-co" class="status-feedback" role="status" aria-live="polite"></p>
+        </article>
+
+        <aside class="card-ai" aria-label="Simulación de IA para comparar ofertas">
+          <p class="ai-label">Simulación de IA</p>
+          <h2 class="ai-title">Resumen de ofertas</h2>
+
+          <div id="criterio-selector-co" class="ai-inline-controls is-hidden">
+            <span class="ai-inline-label">Criterio activo:</span>
+            <div class="choice-pills" role="group" aria-label="Elegir criterio de resumen">
+              <button type="button" id="btn-criterio-sueldo" class="btn btn-secondary btn-sm" aria-pressed="false">Sueldo</button>
+              <button type="button" id="btn-criterio-modalidad" class="btn btn-secondary btn-sm" aria-pressed="false">Modalidad</button>
+            </div>
+          </div>
+
+          <p id="ai-resumen-linea-1" class="ai-line">B paga S/ 600 más al mes.</p>
+          <p id="ai-resumen-linea-2" class="ai-line">A ofrece trabajo híbrido.</p>
+
+          <div class="ai-buttons">
+            <button type="button" id="btn-ver-criterios" class="btn btn-primary">Ver criterios</button>
+            <button type="button" id="btn-ver-ofertas" class="btn btn-secondary">Ver ofertas</button>
+          </div>
+          <p id="status-ai-co" class="status-feedback" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: CAMBIAR DE SECTOR -->
+    <section id="screen-cambiar-sector" class="screen is-hidden" aria-labelledby="title-cambiar-sector">
+      <h1 id="title-cambiar-sector" class="page-title">Explora otro sector</h1>
+
+      <div class="controls-row skills-row">
+        <span class="skills-label">Mis habilidades</span>
+        <div id="skills-list" class="skills-chips" role="list" aria-label="Habilidades actuales">
+          <span class="skill-chip" role="listitem">
+            <span>Atención al cliente</span>
+            <button type="button" class="chip-remove" data-skill="Atención al cliente" aria-label="Quitar Atención al cliente">×</button>
+          </span>
+        </div>
+        <button type="button" id="btn-abrir-anadir" class="btn btn-secondary">+ Añadir</button>
+      </div>
+
+      <div id="add-skill-panel" class="inline-panel is-hidden" role="region" aria-label="Añadir habilidad">
+        <div class="add-skill-form">
+          <label for="select-nueva-habilidad" class="form-label">Selecciona o escribe una habilidad</label>
+          <div class="add-skill-controls">
+            <select id="select-nueva-habilidad" class="select-control">
+              <option value="Manejo de clientes en un CRM">Manejo de clientes en un CRM</option>
+              <option value="Análisis de datos en hojas de cálculo">Análisis de datos en hojas de cálculo</option>
+              <option value="Coordinación de proyectos">Coordinación de proyectos</option>
+            </select>
+            <input type="text" id="input-habilidad-custom" class="input-control" placeholder="O escribe otra habilidad..." aria-label="Otra habilidad" />
+            <button type="button" id="btn-confirmar-anadir" class="btn btn-primary btn-sm">Agregar</button>
+            <button type="button" id="btn-cancelar-anadir" class="btn btn-secondary btn-sm">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="card-main" aria-label="Puesto compatible y curso sugerido">
+          <p class="eyebrow-green">Puesto compatible</p>
+          <h2 id="puesto-compatible-titulo" class="vacante-title">Asistente de ventas</h2>
+          <p id="habilidades-tienes" class="vacante-line">Ya tienes: atención al cliente.</p>
+          <p id="habilidades-falta" class="vacante-line">Te falta: manejo de clientes en un CRM.</p>
+
+          <hr class="card-divider" />
+
+          <div class="curso-row">
+            <p id="curso-sugerido-texto" class="curso-label">Curso: CRM básico</p>
+            <button type="button" id="btn-ver-curso" class="btn btn-primary">Ver curso</button>
+          </div>
+
+          <div id="curso-detalle-panel" class="inline-panel is-hidden" role="region" aria-label="Detalle del curso sugerido">
+            <h3 id="curso-detalle-titulo" class="inline-panel-title"></h3>
+            <p id="curso-detalle-info" class="inline-panel-text"></p>
+            <p id="curso-detalle-temario" class="inline-panel-text"></p>
+            <button type="button" id="btn-cerrar-curso" class="btn btn-secondary btn-sm">Cerrar curso</button>
+          </div>
+
+          <p id="status-cs" class="status-feedback" role="status" aria-live="polite"></p>
+        </article>
+
+        <aside id="ai-panel-cs" class="card-ai" aria-label="Simulación de IA para cambiar de sector">
+          <p class="ai-label">Simulación de IA</p>
+          <h2 class="ai-title">Sector sugerido</h2>
+          <div id="ai-content-cs">
+            <p id="ai-sector-texto-1" class="ai-line">Ventas aprovecha tu experiencia</p>
+            <p id="ai-sector-texto-2" class="ai-line">en atención al cliente.</p>
+          </div>
+          <p id="ai-hidden-msg-cs" class="ai-line is-hidden">Sugerencia descartada.</p>
+
+          <div class="ai-buttons">
+            <button type="button" id="btn-ver-otro-sector" class="btn btn-primary">Ver otro sector</button>
+            <button type="button" id="btn-descartar-sector" class="btn btn-secondary">Descartar</button>
+          </div>
+          <p id="status-ai-cs" class="status-feedback" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
